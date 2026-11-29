@@ -15,6 +15,7 @@ English | [简体中文](./README.zh-CN.md)
 <br/>
 
 # wp2vite
+It has been officially included，[detail](https://github.com/vitejs/awesome-vite#vue-cli)
 
 ## Overview
 
@@ -30,15 +31,15 @@ The development speed is about 80% faster than that of webpack, and the construc
 ## Detailed
 
 ### react
-- react projects created by [create-react-app](https://github.com/facebook/create-react-app)  are supported,whether or not eject is performed
-- react projects created by [react-app-rewired](https://github.com/timarney/react-app-rewired)  are supported
-- react projects created by [webpack.config.js](https://github.com/webpack/webpack)  are supported
+- react projects created by [create-react-app](https://github.com/facebook/create-react-app) are supported, whether or not eject is performed.
+- react projects created by [react-app-rewired](https://github.com/timarney/react-app-rewired) are supported.
+- react projects created by [webpack.config.js](https://github.com/webpack/webpack) are supported.
 
 ### vue
-- vue projects created by [vue-cli](https://github.com/vuejs/vue-cli) are supported,whether or not contains vue.config.js
+- vue projects created by [vue-cli](https://github.com/vuejs/vue-cli) are supported, whether or not contains `vue.config.js` file.
 
 ### other
-- other projects crated by [webpack.config.js](https://github.com/webpack/webpack)  are supported
+- other projects crated by [webpack.config.js](https://github.com/webpack/webpack) are supported.
 
 ## install
 ```
@@ -48,8 +49,10 @@ npm install -g wp2vite
 ```
 cd yourwork/your_project // go to your project catalog
 wp2vite 
-or 
-wp2vite init
+or
+wp2vite --config=./webpack.config.js // with config file
+
+wp2vite -v // check wp2vite version
 
 npm install // install dependencies
 
@@ -58,12 +61,9 @@ or
 npm run vite-start // start server
 ```
 
-## todo
-- support with custom webpack.config.js and it isn't react project
-
 ## Contribute
 
-If you spotted a bug,please submit a pull request with a bug fix.
+If you spotted a bug, please submit a pull request with a bug fix.
 
 If you would like to add a feature or change existing behaviour, open an [issue](https://github.com/tnfe/wp2vite/issues) and tell about what exactly you want to change/add.
 

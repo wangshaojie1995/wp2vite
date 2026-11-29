@@ -1,40 +1,45 @@
-const doReact = require('./react.js');
-const doVue = require('./vue.js');
-const doOther = require('./other.js');
+const { transform } = require("./transform.js");
+const { saveParams, saveEnv } = require('../util/env.js');
+const { saveWebpackConfig } = require('../util/webpack.js');
+const { debugError, debugInfo, switchDebug } = require('../util/debug.js');
 
-const { getPackageJson, getConfigPath } = require('../util/fileHelp.js');
-const { checkJson } = require('../util/check.js');
-const { debugError } = require('../util/debug.js');
+/**
+ * 准备阶段
+ * @param base 项目路径
+ * @param options
+ */
+const prepare = async (base, options) => {
+  saveParams(base, options);
+  await saveEnv();
+  saveWebpackConfig();
+};
 
-async function start({ config, base }) {
-  if(getConfigPath(base, 'vite.config.js')) {
-    debugError('error', '已经是vite项目了，将覆盖原有配置进行重新生成配置');
-  }
-  const json = await getPackageJson(base);
-  const checkedResult = checkJson(json);
+/**
+ * 项目转换完毕
+ */
+const done = () => {
+  debugInfo('todo', `npm install && npm run vite-start`);
+  debugInfo('todo', `前往 https://github.com/vitejs/awesome-vite 查看你可能需要的插件`);
+};
+
+/**
+ * 主入口启动函数
+ * @param base
+ * @param options.config webpack配置文件
+ * @param options.debug 是否开启debug
+ * @param options.force 是否强制转换 todo
+ */
+const start = async (base, options) => {
   try {
-    if (!checkedResult.isWebpack) {
-      throw new Error("it isn't a webpack project ");
-    } else if (checkedResult.isReact && checkedResult.isReactAppRewired || checkedResult.isReactCreateApp) {
-      await doReact(base, json, {
-        ...checkedResult
-      });
-    } else if (checkedResult.isVue && checkedResult.isVueCli) {
-      await doVue(base, json, {
-        ...checkedResult
-      });
-    } else if (config) {
-      await doOther(base, config, json, {
-        ...checkedResult
-      });
-    } else {
-      debugError('params', 'unknow config for your project');
-    }
-  } catch (err) {
-    debugError('error', err.message || '出错了');
+    switchDebug(options.debug);
+    await prepare(base, options);
+    await transform();
+    done();
+  } catch (error) {
+    debugError('error', error);
   }
-}
+};
 
 module.exports = {
-  start
-}
+  start,
+};
